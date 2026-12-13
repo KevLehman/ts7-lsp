@@ -1,11 +1,11 @@
-TypeScript/JavaScript code intelligence for Claude Code from the native TypeScript 7 language server (`tsc --lsp`).
+# ts7-lsp
 
-Install:
+Find definitions, trace references and check types in TypeScript and JavaScript with Claude Code and the native TypeScript 7 language server.
 
+```text
+/plugin install ts7-lsp --marketplace KevLehman/ts7-lsp --scope local
 ```
-/plugin install ts7-lsp --marketplace KevLehman/ts7-lsp
-```
 
-It runs the project's own `tsc`: `node_modules/.bin/tsc` in the project root, or `tsc` on `PATH` when there is none. That `tsc` must be TypeScript 7 or later, so enable the plugin only in projects on TypeScript 7.
+The launcher prefers the project's `tsc` 7+ or `tsgo` in `node_modules/.bin`. It checks `PATH` only if neither executable exists locally. Run this plugin's `bin/ts7-lsp --check` from a trusted project to see the selected compiler and version.
 
-See the [repository README](https://github.com/KevLehman/ts7-lsp#readme) for install steps and requirements.
+See the [repository README](https://github.com/KevLehman/ts7-lsp#readme) for setup and troubleshooting.

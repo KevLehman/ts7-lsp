@@ -1,6 +1,36 @@
 #!/bin/sh
-local_tsc="${CLAUDE_PROJECT_DIR:-$PWD}/node_modules/.bin/tsc"
-if [ -x "$local_tsc" ]; then
-	exec "$local_tsc" --lsp --stdio "$@"
+bin="${CLAUDE_PROJECT_DIR:-$PWD}/node_modules/.bin"
+
+# A project compiler takes precedence even when it needs an upgrade.
+if [ -x "$bin/tsc" ] || [ -x "$bin/tsgo" ]; then
+	prefix="$bin/"
+else
+	prefix=""
 fi
-exec tsc --lsp --stdio "$@"
+
+found=
+for name in tsc tsgo; do
+	compiler=$(command -v "$prefix$name") || continue
+	[ -f "$compiler" ] && [ -x "$compiler" ] || continue
+	version=$("$compiler" --version </dev/null) || continue
+	case "$version" in
+		"Version "*.*) ;;
+		*) continue ;;
+	esac
+	major=${version#Version }
+	major=${major%%.*}
+	case "$major" in
+		''|*[!0-9]*) continue ;;
+	esac
+	if [ "$major" -ge 7 ]; then
+		if [ "$#" -eq 1 ] && [ "$1" = --check ]; then
+			printf '%s (%s)\n' "$compiler" "$version"
+			exit 0
+		fi
+		exec "$compiler" --lsp --stdio "$@"
+	fi
+	found="${found:-$compiler ($version)}"
+done
+
+printf 'ts7-lsp: TypeScript 7 or newer is required. %s\n' "${found:-No usable tsc or tsgo found.}" >&2
+exit 1

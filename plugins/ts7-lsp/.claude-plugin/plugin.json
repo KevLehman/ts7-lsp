@@ -1,7 +1,7 @@
 {
   "name": "ts7-lsp",
-  "version": "1.0.2",
-  "description": "TypeScript/JavaScript code intelligence from the native TypeScript 7 language server (tsc --lsp), using the project's own tsc",
+  "version": "1.1.0",
+  "description": "Find definitions, trace references and check types in JavaScript and TypeScript with the native TypeScript 7 language server.",
   "author": {
     "name": "KevLehman",
     "url": "https://github.com/KevLehman"
